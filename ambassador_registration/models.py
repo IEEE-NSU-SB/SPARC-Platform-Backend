@@ -55,7 +55,7 @@ class Ambassador(models.Model):
         'Current year of study', max_length=20, choices=YEAR_CHOICES)
     student_id = models.CharField('Student ID number', max_length=40)
 
-    # --- Section 3: IEEE information (required only if is_ieee_member) ---
+    # --- Section 3: IEEE information ---
     IEEE_GRADE_CHOICES = [
         ('student_member', 'Student Member'),
         ('graduate_student_member', 'Graduate Student Member'),
@@ -63,14 +63,13 @@ class Ambassador(models.Model):
         ('other', 'Other'),
     ]
 
-    is_ieee_member = models.BooleanField('Are you an IEEE member?', default=False)
-    ieee_number = models.CharField('IEEE membership number', max_length=40, blank=True)
+    ieee_number = models.CharField('IEEE membership number', max_length=40)
     ieee_grade = models.CharField(
-        'IEEE membership grade', max_length=30, choices=IEEE_GRADE_CHOICES, blank=True)
-    ieee_branch = models.CharField('IEEE Student Branch name', max_length=120, blank=True)
+        'IEEE membership grade', max_length=30, choices=IEEE_GRADE_CHOICES)
+    ieee_branch = models.CharField('IEEE Student Branch name', max_length=120)
     ieee_position = models.CharField(
         'Your position in the branch, if any',
-        max_length=80, blank=True,
+        max_length=80,
         help_text='e.g. Member, Volunteer, Officer, Chairperson.')
 
     # --- Section 4: photo for website, social media and ID ---

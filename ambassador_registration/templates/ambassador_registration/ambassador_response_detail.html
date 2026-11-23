@@ -67,15 +67,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            {% if ambassador.is_ieee_member %}
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-900">
               IEEE Member
             </span>
-            {% else %}
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 border border-white/30">
-              Non-IEEE
-            </span>
-            {% endif %}
 
             {% if ambassador.is_selected %}
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
@@ -149,7 +143,6 @@
             <h2 class="text-lg font-bold text-[#002855] border-b border-slate-200 pb-2 mb-4">
               Section 3: IEEE Membership Details
             </h2>
-            {% if ambassador.is_ieee_member %}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>
                 <p class="text-slate-500 font-medium">IEEE Membership Number</p>
@@ -168,9 +161,6 @@
                 <p class="text-slate-900 font-semibold">{{ ambassador.ieee_position|default:"N/A" }}</p>
               </div>
             </div>
-            {% else %}
-            <p class="text-sm text-slate-500 italic">Applicant is not an IEEE member.</p>
-            {% endif %}
           </section>
 
           <!-- Section 4: Bio, Motivation & Activities -->

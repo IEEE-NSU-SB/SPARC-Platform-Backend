@@ -244,8 +244,7 @@ def response_table(request):
     reg_stats = Ambassador.objects.aggregate(
         total_ambassadors=Count('id'),
         total_selected=Count('id', filter=Q(is_selected=True)),
-        ieee_members=Count('id', filter=Q(is_ieee_member=True)),
-        non_ieee_members=Count('id', filter=Q(is_ieee_member=False)),
+        ieee_members=Count('id'),
         male_count=Count('id', filter=Q(gender=Ambassador.GENDER_MALE)),
         female_count=Count('id', filter=Q(gender=Ambassador.GENDER_FEMALE)),
     )
@@ -389,17 +388,16 @@ def download_excel(request):
             'Student ID': amb.student_id,
         })
 
-        if amb.is_ieee_member:
-            ieee_data.append({
-                'ID': amb.id,
-                'Full Name': amb.name,
-                'Email': amb.email,
-                'University': amb.university,
-                'IEEE Membership No': amb.ieee_number,
-                'Membership Grade': amb.get_ieee_grade_display() if amb.ieee_grade else '',
-                'IEEE Student Branch': amb.ieee_branch,
-                'Branch Position': amb.ieee_position,
-            })
+        ieee_data.append({
+            'ID': amb.id,
+            'Full Name': amb.name,
+            'Email': amb.email,
+            'University': amb.university,
+            'IEEE Membership No': amb.ieee_number,
+            'Membership Grade': amb.get_ieee_grade_display() if amb.ieee_grade else '',
+            'IEEE Student Branch': amb.ieee_branch,
+            'Branch Position': amb.ieee_position,
+        })
 
     output = BytesIO()
     with pd.ExcelWriter(output, engine='openpyxl') as writer:

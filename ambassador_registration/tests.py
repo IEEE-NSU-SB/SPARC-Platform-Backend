@@ -68,8 +68,10 @@ def valid_data(**overrides):
         'department': 'CSE',
         'year_of_study': '2nd',
         'student_id': 'NSU-203',
-        'is_ieee_member': 'False',
-        'ieee_number': '', 'ieee_grade': '', 'ieee_branch': '', 'ieee_position': '',
+        'ieee_number': '98765432',
+        'ieee_grade': 'student_member',
+        'ieee_branch': 'IEEE NSU SB',
+        'ieee_position': 'Member',
         'bio': 'A short bio with a few words only.',
         'why_ambassador': 'I love SPARC.',
         'activities': ['social_media_posts'],
@@ -115,6 +117,8 @@ def make_ambassador(email='db@example.com', photo='ambassador_photos/db.jpg', na
         name=name, email=email, whatsapp='+8801700000000',
         date_of_birth='2000-01-01', gender='female', university='NSU',
         department='CSE', year_of_study='2nd', student_id='ID-1',
+        ieee_number='98765432', ieee_grade='student_member',
+        ieee_branch='IEEE NSU SB', ieee_position='Member',
         photo=photo, bio='b', why_ambassador='w', activities=[],
         heard_from='friend', agree_info_accurate=True, agree_media_usage=True,
         agree_points_ranking=True, agree_contact_consent=True)
@@ -185,7 +189,7 @@ class FormTests(TestCase):
         form = self.form()
         self.assertTrue(form.is_valid(), form.errors)
         self.assertEqual(form.cleaned_data['email'], 'applicant@example.com')
-        self.assertIs(form.cleaned_data['is_ieee_member'], False)
+        self.assertEqual(form.cleaned_data['ieee_number'], '98765432')
         self.assertEqual(form.cleaned_data['activities'], ['social_media_posts'])
 
     def test_email_is_lowercased_and_duplicate_is_case_insensitive(self):
@@ -239,18 +243,15 @@ class FormTests(TestCase):
         self.assertIn('photo', form.errors)
         self.assertIn('Maximum is 10 MB', form.errors['photo'][0])
 
-    def test_ieee_fields_required_only_for_members(self):
-        form = self.form(is_ieee_member='True')
-        self.assertFalse(form.is_valid())
+    def test_ieee_fields_required(self):
         for field in ('ieee_number', 'ieee_grade', 'ieee_branch',
                       'ieee_position'):
+            form = self.form(**{field: ''})
+            self.assertFalse(form.is_valid())
             self.assertIn(field, form.errors)
-        form = self.form(is_ieee_member='True', ieee_number='IEEE-123',
+        form = self.form(ieee_number='IEEE-123',
                          ieee_grade='student_member', ieee_branch='IEEE NSU SB',
                          ieee_position='Member')
-        self.assertTrue(form.is_valid(), form.errors)
-        self.assertIs(form.cleaned_data['is_ieee_member'], True)
-        form = self.form(is_ieee_member='False')
         self.assertTrue(form.is_valid(), form.errors)
 
     def test_all_four_agreements_required(self):
@@ -621,12 +622,11 @@ class AmbassadorManagementTests(MediaRootMixin, TestCase):
         import openpyxl
 
         a1 = make_ambassador(email='ieee@example.com', name='IEEE Amb')
-        a1.is_ieee_member = True
         a1.ieee_number = '98765432'
         a1.ieee_grade = 'student_member'
         a1.ieee_branch = 'IEEE NSU SB'
         a1.save()
-        make_ambassador(email='nonieee@example.com', name='Regular Amb')
+        make_ambassador(email='ieee2@example.com', name='Second Amb')
 
         self.client.force_login(self.admin_user)
         res = self.client.get(self.excel_url)
@@ -639,4 +639,4 @@ class AmbassadorManagementTests(MediaRootMixin, TestCase):
         )
         self.assertEqual(wb['Ambassador Name'].max_row, 3)  # header + 2 rows
         self.assertEqual(wb['University Name'].max_row, 3)  # header + 2 rows
-        self.assertEqual(wb['IEEE Members'].max_row, 2)  # header + 1 IEEE row
+        self.assertEqual(wb['IEEE Members'].max_row, 3)  # header + 2 IEEE rows

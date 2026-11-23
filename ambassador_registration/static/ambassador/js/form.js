@@ -117,52 +117,32 @@
     }
 
     if (currentStep === 2) {
-      var ieeeChosen = form.querySelector('input[name="is_ieee_member"]:checked');
-      if (!ieeeChosen) {
-        var ieeeRadios = form.querySelectorAll('input[name="is_ieee_member"]');
-        ieeeRadios.forEach(function (r) {
-          var lbl = r.closest('.choice');
-          if (lbl) lbl.style.color = '#ef4444';
-        });
+      var num = document.getElementById('id_ieee_number');
+      var grade = document.getElementById('id_ieee_grade');
+      var branch = document.getElementById('id_ieee_branch');
+      var pos = document.getElementById('id_ieee_position');
+      var missingIeee = false;
+      var firstIeee = null;
+
+      [num, grade, branch, pos].forEach(function (f) {
+        if (!f || !f.value.trim()) {
+          missingIeee = true;
+          if (f) f.style.borderColor = '#ef4444';
+          if (!firstIeee) firstIeee = f;
+        }
+      });
+
+      if (missingIeee) {
         if (typeof Swal !== 'undefined') {
           Swal.fire({
             icon: 'warning',
-            title: 'IEEE Information Required',
-            text: 'Please indicate whether you are an IEEE member.',
+            title: 'IEEE Fields Required',
+            text: 'Please fill in your IEEE membership details before continuing.',
             confirmButtonColor: '#00629B',
           });
         }
+        if (firstIeee && firstIeee.focus) firstIeee.focus();
         return false;
-      }
-
-      if (ieeeChosen.value === 'True') {
-        var num = document.getElementById('id_ieee_number');
-        var grade = document.getElementById('id_ieee_grade');
-        var branch = document.getElementById('id_ieee_branch');
-        var pos = document.getElementById('id_ieee_position');
-        var missingIeee = false;
-        var firstIeee = null;
-
-        [num, grade, branch, pos].forEach(function (f) {
-          if (!f || !f.value.trim()) {
-            missingIeee = true;
-            if (f) f.style.borderColor = '#ef4444';
-            if (!firstIeee) firstIeee = f;
-          }
-        });
-
-        if (missingIeee) {
-          if (typeof Swal !== 'undefined') {
-            Swal.fire({
-              icon: 'warning',
-              title: 'IEEE Fields Required',
-              text: 'Please fill in your IEEE membership details before continuing.',
-              confirmButtonColor: '#00629B',
-            });
-          }
-          if (firstIeee && firstIeee.focus) firstIeee.focus();
-          return false;
-        }
       }
       return true;
     }
@@ -262,32 +242,7 @@
     window.goToStep(currentStep + 1);
   };
 
-  /* ---------- 2. IEEE toggle ---------- */
-
-  function syncIeee() {
-    if (!ieeeFields) return;
-    var chosen = form.querySelector('input[name="is_ieee_member"]:checked');
-    var isMember = !!chosen && chosen.value === 'True';
-    ieeeFields.hidden = !isMember;
-
-    var els = ieeeFields.querySelectorAll('input, select, textarea');
-    for (var i = 0; i < els.length; i++) {
-      els[i].disabled = !isMember;
-      if (isMember) {
-        els[i].required = true;
-      } else {
-        els[i].required = false;
-      }
-    }
-  }
-
-  var ieeeRadios = form.querySelectorAll('input[name="is_ieee_member"]');
-  for (var i = 0; i < ieeeRadios.length; i++) {
-    ieeeRadios[i].addEventListener('change', syncIeee);
-  }
-  syncIeee();
-
-  /* ---------- 3. Bio word counter ---------- */
+  /* ---------- 2. Bio word counter ---------- */
 
   function countWords(text) {
     var words = text.trim().split(/\s+/);

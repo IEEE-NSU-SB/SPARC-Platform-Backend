@@ -216,18 +216,7 @@
         </div>
         <h2 class="section_heading">IEEE INFORMATION</h2>
 
-        <fieldset class="mb-5 field choice-group" data-field="is_ieee_member">
-          <legend class="input_label">Are you an IEEE member? <span class="text-red-700 ml-1">*</span></legend>
-          <div class="flex flex-wrap gap-4 mt-2">
-            {% for radio in form.is_ieee_member %}
-              <label class="choice">{{ radio.tag }} <span class="text-lg">{{ radio.choice_label }}</span></label>
-            {% endfor %}
-          </div>
-          {{ form.is_ieee_member.errors }}
-        </fieldset>
-
-        {# Shown/required only when the answer above is Yes (JS toggle here, form validation). #}
-        <div id="ieee-fields" hidden>
+        <div>
           <div class="mb-5 field" data-field="ieee_number">
             <label for="{{ form.ieee_number.id_for_label }}" class="input_label">IEEE membership number <span class="text-red-700 ml-1">*</span></label>
             {{ form.ieee_number }}

@@ -43,17 +43,6 @@ class AmbassadorForm(forms.ModelForm):
     form.js are a courtesy - the server re-enforces every rule here.
     """
 
-    # Model stores a BooleanField, but the PDF wants a Yes/No radio group.
-    # TypedChoiceField coerces the string 'True'/'False' back to a real
-    # bool - a plain ChoiceField would store the *string* 'False', which is
-    # truthy in Python and would corrupt the flag.
-    is_ieee_member = forms.TypedChoiceField(
-        label='Are you an IEEE member?',
-        choices=[('True', 'Yes'), ('False', 'No')],
-        coerce=lambda v: v == 'True',
-        widget=forms.RadioSelect,
-    )
-
     # Gender radio group without empty '---------' choice, unselected by default
     gender = forms.ChoiceField(
         label='Gender',
@@ -78,8 +67,7 @@ class AmbassadorForm(forms.ModelForm):
     # IEEE membership grade with blank placeholder
     ieee_grade = forms.ChoiceField(
         label='IEEE membership grade',
-        choices=[('', '')] + Ambassador.IEEE_GRADE_CHOICES,
-        required=False,
+        choices=[('', 'Select grade')] + Ambassador.IEEE_GRADE_CHOICES,
         widget=forms.Select(attrs={'class': 'input'}),
     )
 
@@ -97,8 +85,7 @@ class AmbassadorForm(forms.ModelForm):
         fields = [
             'name', 'email', 'whatsapp', 'date_of_birth', 'gender',
             'university', 'department', 'year_of_study', 'student_id',
-            'is_ieee_member', 'ieee_number', 'ieee_grade', 'ieee_branch',
-            'ieee_position',
+            'ieee_number', 'ieee_grade', 'ieee_branch', 'ieee_position',
             'photo', 'bio',
             'why_ambassador', 'activities', 'heard_from',
             'agree_info_accurate', 'agree_media_usage',
@@ -226,14 +213,6 @@ class AmbassadorForm(forms.ModelForm):
 
     def clean(self):
         cleaned = super().clean()
-
-        # PDF section 3: the four IEEE fields are required only when the
-        # applicant answered Yes to "Are you an IEEE member?".
-        if cleaned.get('is_ieee_member'):
-            for field in ('ieee_number', 'ieee_grade', 'ieee_branch',
-                          'ieee_position'):
-                if not cleaned.get(field):
-                    self.add_error(field, 'This is required for IEEE members.')
 
         # PDF section 7: all four agreements are required. (The form fields
         # are not required=False-by-default enforced; unchecked boxes simply

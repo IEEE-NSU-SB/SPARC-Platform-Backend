@@ -90,12 +90,12 @@ class EmailStatusFilter(admin.SimpleListFilter):
 class AmbassadorAdmin(admin.ModelAdmin):
     list_display = (
         'id', 'photo_thumbnail', 'name', 'email', 'university',
-        'year_of_study', 'is_ieee_member', 'is_selected', 'email_status', 'email_action', 'created_at')
+        'year_of_study', 'ieee_number', 'is_selected', 'email_status', 'email_action', 'created_at')
     list_filter = (
-        EmailStatusFilter, 'is_selected', 'year_of_study', 'gender', 'is_ieee_member',
+        EmailStatusFilter, 'is_selected', 'year_of_study', 'gender', 'ieee_grade',
         'heard_from', 'created_at'
     )
-    search_fields = ('name', 'email', 'university', 'department', 'student_id')
+    search_fields = ('name', 'email', 'university', 'department', 'student_id', 'ieee_number')
     date_hierarchy = 'created_at'
     readonly_fields = ('created_at', 'photo_thumbnail')
     inlines = [MailJobInline]
@@ -109,7 +109,7 @@ class AmbassadorAdmin(admin.ModelAdmin):
             'fields': ('university', 'department', 'year_of_study', 'student_id'),
         }),
         ('Section 3 - IEEE information', {
-            'fields': ('is_ieee_member', 'ieee_number', 'ieee_grade',
+            'fields': ('ieee_number', 'ieee_grade',
                        'ieee_branch', 'ieee_position'),
         }),
         ('Section 4 - Photo for website, social media and ID', {
