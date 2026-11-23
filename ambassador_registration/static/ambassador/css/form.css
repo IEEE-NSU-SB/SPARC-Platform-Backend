@@ -144,7 +144,14 @@ select.input option {
 }
 
 textarea.input {
+  height: auto;
+  min-height: 110px;
   resize: vertical;
+  line-height: 1.5;
+}
+
+textarea#id_why_ambassador {
+  min-height: 180px;
 }
 
 /* File input */

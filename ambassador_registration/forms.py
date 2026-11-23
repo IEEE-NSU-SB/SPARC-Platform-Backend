@@ -118,16 +118,28 @@ class AmbassadorForm(forms.ModelForm):
                 'class': 'input', 'placeholder': '+8801XXXXXXXXX'}),
             'date_of_birth': forms.DateInput(attrs={
                 'class': 'input', 'type': 'date'}),
-            'university': forms.TextInput(attrs={'class': 'input'}),
-            'department': forms.TextInput(attrs={'class': 'input'}),
-            'student_id': forms.TextInput(attrs={'class': 'input'}),
-            'ieee_number': forms.TextInput(attrs={'class': 'input'}),
-            'ieee_branch': forms.TextInput(attrs={'class': 'input'}),
+            'university': forms.TextInput(attrs={
+                'class': 'input', 'placeholder': 'North South University'}),
+            'department': forms.TextInput(attrs={
+                'class': 'input',
+                'placeholder': 'CSE'}),
+            'student_id': forms.TextInput(attrs={
+                'class': 'input', 'placeholder': '221XXXXXXX'}),
+            'ieee_number': forms.TextInput(attrs={
+                'class': 'input', 'placeholder': '98XXXXXX'}),
+            'ieee_branch': forms.TextInput(attrs={
+                'class': 'input', 'placeholder': 'IEEE NSU SB'}),
             'ieee_position': forms.TextInput(attrs={
                 'class': 'input',
                 'placeholder': 'Member, Volunteer, Officer, Chairperson...'}),
-            'bio': forms.Textarea(attrs={'class': 'input', 'rows': 4}),
-            'why_ambassador': forms.Textarea(attrs={'class': 'input', 'rows': 5}),
+            'bio': forms.Textarea(attrs={
+                'class': 'input', 'rows': 4,
+                'style': 'height: auto; min-height: 110px;',
+                'placeholder': 'Write a short bio about yourself (max 50 words)...'}),
+            'why_ambassador': forms.Textarea(attrs={
+                'class': 'input', 'rows': 6,
+                'style': 'height: auto; min-height: 150px;',
+                'placeholder': 'Share your motivation and how you plan to represent SPARC...'}),
         }
 
     # ------------------------------------------------------------------
